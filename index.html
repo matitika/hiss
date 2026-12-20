@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fdfae8">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hiss">
+<title>Hiss</title>
+<meta name="claude:search" content="A calm logic puzzle game in the Star Battle style, with cats in pastel fenced yards on a cream board, in Easy, Medium and Normal level packs that ramp up in difficulty. Tap or slide to place dots and cats: one cat per yard, row and column, and no two cats may touch. Clashing cats hiss, a hint button explains the next logical step, and progress and best times are saved. Similar to Queens or Bullpen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--line:#6e3441;
+  --bg:light-dark(#fdfae8,#1f1c14);--ink:light-dark(#a8883f,#dcc07c);--soft:light-dark(#efe6c8,#3a3423);--card:light-dark(#fffdf3,#2a261b);--text:light-dark(#5a4a2a,#efe6cc)}
+body[data-skin=bullpen][data-tier=easy]{--bg:light-dark(#e2fbec,#12261d);--ink:light-dark(#43786a,#8fd1b5);--soft:light-dark(#c9eed9,#1f3a2e);--card:light-dark(#f4fff8,#183027);--text:light-dark(#2f5a4e,#d8f3e6)}
+body[data-skin=bullpen][data-tier=medium]{--bg:light-dark(#d6e7f7,#121d2b);--ink:light-dark(#4b6a9a,#9db7e0);--soft:light-dark(#bed6ee,#1f2f45);--card:light-dark(#f3f8fe,#192638);--text:light-dark(#36507a,#dbe6f6)}
+/* themes ("skins"): page, accent and frame colours, each with a light and dark version */
+[data-skin=bullpen]{--line:#6e3441;--bg:light-dark(#fdfae8,#1f1c14);--ink:light-dark(#a8883f,#dcc07c);--soft:light-dark(#efe6c8,#3a3423);--card:light-dark(#fffdf3,#2a261b);--text:light-dark(#5a4a2a,#efe6cc)}
+[data-skin=cozy]{--line:#5b3a2a;--bg:light-dark(#f6eee2,#211a14);--ink:light-dark(#a95f3a,#e3a47c);--soft:light-dark(#eadbc6,#3a2d22);--card:light-dark(#fffaf2,#2b2119);--text:light-dark(#5a3f2e,#f1e2d0)}
+[data-skin=dusk]{--line:#2c2545;--bg:light-dark(#e9e6f2,#171b2c);--ink:light-dark(#5b5a9a,#e8c98f);--soft:light-dark(#d8d4ea,#262c45);--card:light-dark(#f7f6fc,#1f2438);--text:light-dark(#3a3a66,#e6e3f2)}
+[data-skin=sunset]{--line:#6a2a3a;--bg:light-dark(#fff0e6,#24161a);--ink:light-dark(#c4534b,#f2a37e);--soft:light-dark(#fbd9c7,#3d2228);--card:light-dark(#fff8f3,#2e1b20);--text:light-dark(#6b3434,#f7e1d6)}
+[data-skin=forest]{--line:#34402c;--bg:light-dark(#e9efe1,#151c14);--ink:light-dark(#4e6b3c,#a9cc8c);--soft:light-dark(#d6e1c8,#243022);--card:light-dark(#f6f9f1,#1b2419);--text:light-dark(#33452a,#dfe9d4)}
+[data-skin=rainbow]{--line:#47386f;--bg:light-dark(#fff7fb,#1d1726);--ink:light-dark(#8a5cd0,#d0b3ff);--soft:light-dark(#f1e3fb,#2e2540);--card:light-dark(#ffffff,#251e33);--text:light-dark(#4a3670,#efe6ff)}
+[data-skin=stone]{--line:#3f3c39;--bg:light-dark(#efedea,#1b1b1c);--ink:light-dark(#6f6a63,#c9c4bc);--soft:light-dark(#e0ddd8,#2c2b2a);--card:light-dark(#faf9f7,#232322);--text:light-dark(#45423e,#e8e5e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 "Crimson Pro",Georgia,serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent;transition:background .3s}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tier="normal" data-skin="bullpen">
+
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:14px 18px 28px;container-type:inline-size}
+.top{display:flex;align-items:center;gap:10px}
+.ico{width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;border-radius:12px;padding:0}
+.ico svg{width:30px;height:30px}
+.pill{margin-left:auto;margin-right:2px;background:var(--soft);color:var(--ink);font-size:24px;font-variant-numeric:tabular-nums;padding:4px 18px;border-radius:999px;min-width:92px;text-align:center}
+.snd svg{width:24px;height:24px}
+.head{position:relative;height:150px;display:grid;place-items:center;margin:2px 0 8px}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding-bottom:6px;font-size:150px;line-height:1;color:var(--ink);opacity:.17;font-weight:400;pointer-events:none;letter-spacing:-.02em}
+.lvl{position:relative;display:flex;align-items:center;gap:26px;color:var(--ink)}
+.lvl>div{text-align:center;min-width:170px}
+.lvl b{font-size:34px;font-weight:600;display:block;line-height:1.1}
+.lvl small{display:block;font-size:15px;opacity:.8;margin-top:2px;white-space:nowrap}
+.arrow{width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0}
+.arrow svg{width:22px;height:22px}
+.arrow:disabled{opacity:.25;cursor:default}
+</style>
+<div class="wrap">
+  <div class="top">
+    <button class="ico" id="menu" aria-label="Levels" title="Levels"><svg viewBox="0 0 30 30"><g fill="currentColor"><circle cx="6" cy="6" r="3.4"/><circle cx="15" cy="6" r="3.4"/><circle cx="24" cy="6" r="3.4"/><circle cx="6" cy="15" r="3.4"/><circle cx="15" cy="15" r="3.4"/><circle cx="24" cy="15" r="3.4"/><circle cx="6" cy="24" r="3.4"/><circle cx="15" cy="24" r="3.4"/><circle cx="24" cy="24" r="3.4"/></g></svg></button>
+    <div class="pill" id="time" aria-label="Time">0:00</div>
+    <button class="ico snd" id="snd" aria-label="Sound on" title="Sound"></button>
+    <button class="ico snd" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2"/><circle cx="12" cy="12" r="7.2"/></svg></button>
+  </div>
+
+  <div class="head">
+    <div class="big" id="bignum" aria-hidden="true">1</div>
+    <div class="lvl">
+      <button class="arrow" id="prev" aria-label="Previous level"><svg viewBox="0 0 20 20"><path d="M15 2 L4 10 L15 18 Z" fill="currentColor"/></svg></button>
+      <div><b>Level</b><small id="title">Normal</small></div>
+      <button class="arrow" id="next" aria-label="Next level"><svg viewBox="0 0 20 20"><path d="M5 2 L16 10 L5 18 Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+<style>
+.bwrap{position:relative;margin:0 auto;border-radius:13px;padding:3px;background:var(--line);box-shadow:0 16px 0 -6px light-dark(rgba(110,52,65,.10),rgba(0,0,0,.25))}
+.board{display:grid;border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#d9cfc4}
+#lines{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;overflow:visible;clip-path:inset(0 round 10px)}
+/* the square itself is the darker grid-line shade of its yard; the rounded face sits on top,
+   so the little gaps at intersections show the yard's own line colour (like Bullpen) */
+.c{aspect-ratio:1;border:0;padding:0;position:relative;display:grid;place-items:center;
+  --ln:color-mix(in oklab,var(--c) 80%,#2e3440);--ln:oklab(from var(--c) calc(l - .13) calc(a * 1.6) calc(b * 1.6));background:var(--ln);box-shadow:0 0 0 .25px var(--ln);border-radius:0;transition:filter .2s,transform .09s ease-out}
+.c::before{content:"";position:absolute;inset:.3px;border-radius:4px;background:var(--c);transition:box-shadow .09s ease-out}
+.c>*{position:relative;z-index:1}
+.board.dimused .c.used::before{background:color-mix(in oklab,var(--c) 90%,#2e3440);background:oklab(from var(--c) calc(l - .075) calc(a * 1.2) calc(b * 1.2))}
+.c.press{transition-duration:.05s}
+.c.press::before{background:color-mix(in srgb,var(--c) 90%,#6e3441);box-shadow:inset 0 2.5px 3px -1px color-mix(in srgb,var(--c) 30%,#6e3441 70%),inset 0 0 0 .5px color-mix(in srgb,var(--c) 50%,var(--line) 50%);transition-duration:.05s}
+.c.press>*{transform:translateY(1px) scale(.94);transition:transform .05s}
+.c.rock{cursor:default}
+.c.ctl,.c.ctl::before{border-top-left-radius:10px}.c.ctr,.c.ctr::before{border-top-right-radius:10px}.c.cbl,.c.cbl::before{border-bottom-left-radius:10px}.c.cbr,.c.cbr::before{border-bottom-right-radius:10px}
+.c .dot{width:13%;height:13%;width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--d,#c9a0aa);box-shadow:0 0 0 1.1px var(--line);box-sizing:border-box}
+.c .cat{width:80%;height:80%;width:9.2cqw;height:9.2cqw;overflow:visible;will-change:transform;filter:drop-shadow(0 2.5px 0 color-mix(in srgb,var(--c) 55%,var(--line) 45%))}
+.c .rk{width:30%;height:30%;width:3.4cqw;height:3.4cqw;overflow:visible;filter:drop-shadow(0 1.5px 0 color-mix(in srgb,var(--c) 50%,var(--line) 50%))}
+.c.bad .cat{animation:shake .13s linear infinite}
+.c.pop .cat{animation:pop .24s ease-out}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+#hintlay{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;overflow:visible}
+/* dim everything the hint isn't about */
+.board.hinting .c{filter:saturate(.5) brightness(.88)}
+.board.hinting .c.hz{filter:none}
+#hintlay .zone{fill:rgba(232,102,79,.08);stroke:#e8664f;stroke-width:2.6px;stroke-dasharray:7 5;animation:march 1s linear infinite}
+#hintlay .zone.bad{stroke:#d8434f;fill:rgba(216,67,79,.1)}
+#hintlay .ghost{opacity:.5;animation:breathe 1.3s ease-in-out infinite alternate}
+@keyframes march{to{stroke-dashoffset:-12}}
+@keyframes breathe{from{opacity:.28}to{opacity:.62}}
+.remain{text-align:center;margin:22px 0 4px;color:var(--ink);font-size:24px}
+.dots{display:flex;justify-content:center;gap:9px;min-height:12px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+</style>
+  <div class="bwrap">
+    <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
+    <svg id="lines" aria-hidden="true"></svg>
+    <svg id="hintlay" aria-hidden="true"></svg>
+  </div>
+  <div class="remain" id="remainLabel">Remaining cats</div>
+  <div class="dots" id="count" aria-live="polite"></div>
+
+<style>
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 24px));z-index:3;background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 10px 34px rgba(60,40,20,.28);color:var(--text);animation:rise .22s ease-out}
+@keyframes rise{from{transform:translate(-50%,16px);opacity:0}}
+.hint p{margin:0 0 10px;font-size:17px;line-height:1.35}
+.hint div{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--card);font-weight:600;font-size:18px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bottom{display:flex;align-items:center;gap:6px;margin-top:22px}
+.bottom .best{flex:1;text-align:center;color:var(--ink);font-size:22px;opacity:.85}
+.bottom .ico svg{width:34px;height:34px}
+.note{font-size:15px;color:var(--ink);opacity:.75;text-align:center;margin:18px 0 0}
+</style>
+  <div class="hint" id="hint" role="status" aria-live="polite" hidden>
+    <p id="hmsg"></p>
+    <div><button class="btn" id="hdo">Do it</button><button class="btn alt" id="hclose">Got it</button></div>
+  </div>
+  <div class="bottom">
+    <button class="ico" id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9a11 11 0 1 1-3.2 8"/><path d="M10 3v6h6"/></svg></button>
+    <button class="ico" id="reset" aria-label="Restart level" title="Restart"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h18M13 10V7h8v3M10 10l1.5 17h11L24 10M15 14v9M19 14v9"/></svg></button>
+    <span class="best" id="best"></span>
+    <button class="ico" id="hintb" aria-label="Hint" title="Hint"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25h8M14 29h6M17 8a7.5 7.5 0 0 0-4.4 13.6c.6.5 1 1.2 1 2V24h6.8v-.4c0-.8.4-1.5 1-2A7.5 7.5 0 0 0 17 8z"/><path d="M17 2v2M5 8l1.6 1.2M29 8l-1.6 1.2M3 18h2M29 18h2"/></svg></button>
+  </div>
+  <p class="note" id="note">One cat per yard, row and column, and cats can't touch, not even diagonally. Tap to cycle dot, cat, empty. Slide from an empty square to add dots; slide from a dot or cat to clear.</p>
+</div>
+
+<style>
+.win{position:fixed;inset:0;background:light-dark(rgba(90,70,40,.35),rgba(0,0,0,.55));display:none;place-items:center;padding:18px;z-index:5}
+.win.on{display:grid;animation:fade .3s}
+.win .box{background:var(--card);border-radius:26px;padding:26px 24px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(60,40,20,.3);color:var(--text)}
+.win svg{width:110px;height:110px;animation:pop .45s ease-out}
+.win h2{margin:4px 0 2px;font-size:38px;line-height:1.05;font-weight:600;color:var(--ink)}
+.win p{margin:0 0 14px;font-size:20px}
+.win .btn{margin:4px}
+@keyframes fade{from{opacity:0}}
+</style>
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wint">
+  <div class="box">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#happy"/></svg>
+    <h2 id="wint">Purrfect</h2>
+    <p>Solved in <strong id="wtime">0:00</strong></p>
+    <p id="wbest" style="font-size:17px;margin-top:-8px"></p>
+    <button class="btn" id="again">Next level</button>
+    <button class="btn alt" id="replay">Replay</button>
+  </div>
+</div>
+
+<style>
+.pick{position:fixed;inset:0;background:var(--bg);display:none;z-index:4;overflow-y:auto}
+.pick.on{display:block}
+.pick .in{max-width:520px;margin:0 auto;padding:14px 18px 30px}
+.pick .ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pick h1{flex:1;margin:0;font-size:40px;font-weight:600;color:var(--ink);line-height:1.05}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-size:18px;font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:var(--card)}
+.tab small{font-weight:400;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.lv{aspect-ratio:1;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font-size:19px;font-weight:600;position:relative}
+.lv.done{background:var(--ink);color:var(--card)}
+.lv.cur{box-shadow:0 0 0 3px var(--line)}
+</style>
+<style>
+.sheet{position:fixed;inset:0;z-index:6;display:none;background:light-dark(rgba(90,70,40,.3),rgba(0,0,0,.55));align-items:flex-end;justify-content:center}
+.sheet.on{display:flex;animation:fade .2s}
+.sheet .box{background:var(--card);color:var(--text);width:min(520px,100%);border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto;animation:rise2 .25s ease-out}
+@keyframes rise2{from{transform:translateY(40px)}}
+.sheet h2{margin:0;font-size:32px;font-weight:600;color:var(--ink);flex:1;line-height:1.1}
+.sheet h3{margin:18px 0 8px;font-size:19px;font-weight:600;color:var(--ink)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:var(--ink);font-size:17px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(60,40,20,.18)}
+.pals{display:grid;gap:8px}
+.pal{display:flex;align-items:center;gap:12px;min-height:52px;border:0;border-radius:16px;background:var(--soft);padding:8px 12px;text-align:left;color:var(--text)}
+.pal[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.pal b{width:86px;font-size:17px;font-weight:600;color:var(--ink)}
+.sw{display:flex;flex:1;gap:3px}
+.sw i{flex:1;height:26px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(110,52,65,.25)}
+.tog{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--soft);padding:8px 14px;text-align:left;color:var(--text);font-size:17px}
+.tog span{flex:1}
+.tog i{width:50px;height:30px;border-radius:999px;background:light-dark(#d8ccb4,#4a4232);position:relative;transition:background .2s;flex:none}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tog[aria-pressed=true] i{background:var(--ink)}
+.tog[aria-pressed=true] i::after{transform:translateX(20px)}
+</style>
+<div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="sett">
+  <div class="box">
+    <div style="display:flex;align-items:center;gap:10px"><h2 id="sett">Settings</h2><button class="ico" id="sclose" aria-label="Close settings"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <h3>Mode</h3>
+    <div class="seg" id="themeSeg"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
+    <h3>Themes</h3>
+    <div class="pals" id="pals"></div>
+    <h3>Board</h3>
+    <button class="tog" id="dimTog" aria-pressed="false"><span>Darken used squares</span><i aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-label="Choose a level">
+  <div class="in">
+    <div class="ph"><h1>Levels</h1><button class="btn" id="cont">Continue</button><button class="ico" id="close" aria-label="Close"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- cat: round white face, maroon outline, pink ears, tiny features -->
+    <symbol id="calm" viewBox="0 0 100 100">
+      <path d="M22 44 L20 13 Q21 9 25 11 L45 26 M78 44 L80 13 Q79 9 75 11 L55 26" fill="#fffaf6" style="stroke:var(--line,#6e3441)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M25 34 L25 19 L38 28 Z M75 34 L75 19 L62 28 Z" fill="var(--k,#f6b7c3)"/>
+      <ellipse cx="50" cy="56" rx="33" ry="29" fill="#fffaf6" style="stroke:var(--line,#6e3441)" stroke-width="4.5"/>
+      <ellipse cx="38" cy="54" rx="3.6" ry="4.6" fill="#3b2228"/><ellipse cx="62" cy="54" rx="3.6" ry="4.6" fill="#3b2228"/>
+      <circle cx="39.3" cy="52.4" r="1.3" fill="#fff"/><circle cx="63.3" cy="52.4" r="1.3" fill="#fff"/>
+      <ellipse cx="29" cy="64" rx="5" ry="3" fill="var(--k,#f8c4cc)"/><ellipse cx="71" cy="64" rx="5" ry="3" fill="var(--k,#f8c4cc)"/>
+      <path d="M47 61.5 h6 l-3 3.4 z" fill="#e88a9c" stroke="#e88a9c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M50 65 q-3.5 4.5 -7 1.5 M50 65 q3.5 4.5 7 1.5" fill="none" style="stroke:var(--line,#6e3441)" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="angry" viewBox="0 0 100 100">
+      <path d="M20 48 L8 22 Q8 17 13 19 L40 32 M80 48 L92 22 Q92 17 87 19 L60 32" fill="#ffe9e4" style="stroke:var(--line,#6e3441)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#ffe9e4" style="stroke:var(--line,#6e3441)" stroke-width="4.5"/>
+      <path d="M30 47 l13 5 M70 47 l-13 5" style="stroke:var(--line,#6e3441)" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="39" cy="57" rx="3.4" ry="3.2" fill="#3b2228"/><ellipse cx="61" cy="57" rx="3.4" ry="3.2" fill="#3b2228"/>
+      <path d="M47 63 h6 l-3 3 z" fill="#e88a9c"/>
+      <path d="M37 72 q13 -9 26 0 q-13 13 -26 0 z" fill="#9b2c3f" style="stroke:var(--line,#6e3441)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M41 70.5 l2.5 5 l2.5 -5.6 M59 70.5 l-2.5 5 l-2.5 -5.6" fill="#fff"/>
+      <path d="M14 58 h-9 M15 65 l-9 3 M86 58 h9 M85 65 l9 3" style="stroke:var(--line,#6e3441)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="happy" viewBox="0 0 100 100">
+      <path d="M22 44 L20 13 Q21 9 25 11 L45 26 M78 44 L80 13 Q79 9 75 11 L55 26" fill="#fffaf6" style="stroke:var(--line,#6e3441)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M25 34 L25 19 L38 28 Z M75 34 L75 19 L62 28 Z" fill="#f6b7c3"/>
+      <ellipse cx="50" cy="56" rx="33" ry="29" fill="#fffaf6" style="stroke:var(--line,#6e3441)" stroke-width="4.5"/>
+      <path d="M32 55 q6 -7 12 0 M56 55 q6 -7 12 0" fill="none" stroke="#3b2228" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="29" cy="64" rx="5.5" ry="3.3" fill="#f8b4c0"/><ellipse cx="71" cy="64" rx="5.5" ry="3.3" fill="#f8b4c0"/>
+      <path d="M47 61.5 h6 l-3 3.4 z" fill="#e88a9c" stroke="#e88a9c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M42 66 q8 8 16 0" fill="#9b2c3f" style="stroke:var(--line,#6e3441)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="rock" viewBox="0 0 100 100">
+      <path d="M30 12 L64 8 L88 30 L92 62 L70 90 L34 92 L10 68 L8 34 Z" fill="#ffffff" style="stroke:var(--line,#6e3441)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M14 64 L34 50 L40 86 Z" fill="var(--k,#c9bdf0)"/>
+      <path d="M34 50 L58 56 L40 86 Z" fill="var(--k2,#e6def9)"/>
+    </symbol>
+    <symbol id="son" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="soff" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<script src="grader.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
