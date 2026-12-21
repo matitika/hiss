@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fdfae8">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -30,6 +30,7 @@ body[data-skin=bullpen][data-tier=medium]{--bg:light-dark(#d6e7f7,#121d2b);--ink
 [data-skin=stone]{--line:#3f3c39;--bg:light-dark(#efedea,#1b1b1c);--ink:light-dark(#6f6a63,#c9c4bc);--soft:light-dark(#e0ddd8,#2c2b2a);--card:light-dark(#faf9f7,#232322);--text:light-dark(#45423e,#e8e5e0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body,button{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 "Crimson Pro",Georgia,serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent;transition:background .3s}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -39,14 +40,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <body data-tier="normal" data-skin="bullpen">
 
 <style>
-.wrap{max-width:520px;margin:0 auto;padding:14px 18px 28px;container-type:inline-size}
+.wrap{max-width:520px;margin:0 auto;padding:10px 18px 14px;container-type:inline-size}
 .top{display:flex;align-items:center;gap:10px}
 .ico{width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;border-radius:12px;padding:0}
 .ico svg{width:30px;height:30px}
 .pill{margin-left:auto;margin-right:2px;background:var(--soft);color:var(--ink);font-size:24px;font-variant-numeric:tabular-nums;padding:4px 18px;border-radius:999px;min-width:92px;text-align:center}
 .snd svg{width:24px;height:24px}
-.head{position:relative;height:150px;display:grid;place-items:center;margin:2px 0 8px}
-.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding-bottom:6px;font-size:150px;line-height:1;color:var(--ink);opacity:.17;font-weight:400;pointer-events:none;letter-spacing:-.02em}
+.head{position:relative;height:118px;display:grid;place-items:center;margin:0 0 6px}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding-bottom:6px;font-size:124px;line-height:1;color:var(--ink);opacity:.17;font-weight:400;pointer-events:none;letter-spacing:-.02em}
 .lvl{position:relative;display:flex;align-items:center;gap:26px;color:var(--ink)}
 .lvl>div{text-align:center;min-width:170px}
 .lvl b{font-size:34px;font-weight:600;display:block;line-height:1.1}
@@ -60,6 +61,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <button class="ico" id="menu" aria-label="Levels" title="Levels"><svg viewBox="0 0 30 30"><g fill="currentColor"><circle cx="6" cy="6" r="3.4"/><circle cx="15" cy="6" r="3.4"/><circle cx="24" cy="6" r="3.4"/><circle cx="6" cy="15" r="3.4"/><circle cx="15" cy="15" r="3.4"/><circle cx="24" cy="15" r="3.4"/><circle cx="6" cy="24" r="3.4"/><circle cx="15" cy="24" r="3.4"/><circle cx="24" cy="24" r="3.4"/></g></svg></button>
     <div class="pill" id="time" aria-label="Time">0:00</div>
     <button class="ico snd" id="snd" aria-label="Sound on" title="Sound"></button>
+    <button class="ico snd" id="help" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
     <button class="ico snd" id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2"/><circle cx="12" cy="12" r="7.2"/></svg></button>
   </div>
 
@@ -103,7 +105,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #hintlay .ghost{opacity:.5;animation:breathe 1.3s ease-in-out infinite alternate}
 @keyframes march{to{stroke-dashoffset:-12}}
 @keyframes breathe{from{opacity:.28}to{opacity:.62}}
-.remain{text-align:center;margin:22px 0 4px;color:var(--ink);font-size:24px}
+.remain{text-align:center;margin:14px 0 2px;color:var(--ink);font-size:24px}
 .dots{display:flex;justify-content:center;gap:9px;min-height:12px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
 </style>
@@ -122,7 +124,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hint div{display:flex;gap:10px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--card);font-weight:600;font-size:18px}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.bottom{display:flex;align-items:center;gap:6px;margin-top:22px}
+.bottom{display:flex;align-items:center;gap:6px;margin-top:10px}
 .bottom .best{flex:1;text-align:center;color:var(--ink);font-size:22px;opacity:.85}
 .bottom .ico svg{width:34px;height:34px}
 .note{font-size:15px;color:var(--ink);opacity:.75;text-align:center;margin:18px 0 0}
@@ -137,14 +139,13 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <span class="best" id="best"></span>
     <button class="ico" id="hintb" aria-label="Hint" title="Hint"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25h8M14 29h6M17 8a7.5 7.5 0 0 0-4.4 13.6c.6.5 1 1.2 1 2V24h6.8v-.4c0-.8.4-1.5 1-2A7.5 7.5 0 0 0 17 8z"/><path d="M17 2v2M5 8l1.6 1.2M29 8l-1.6 1.2M3 18h2M29 18h2"/></svg></button>
   </div>
-  <p class="note" id="note">One cat per yard, row and column, and cats can't touch, not even diagonally. Tap to cycle dot, cat, empty. Slide from an empty square to add dots; slide from a dot or cat to clear.</p>
 </div>
 
 <style>
 .win{position:fixed;inset:0;background:light-dark(rgba(90,70,40,.35),rgba(0,0,0,.55));display:none;place-items:center;padding:18px;z-index:5}
 .win.on{display:grid;animation:fade .3s}
 .win .box{background:var(--card);border-radius:26px;padding:26px 24px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(60,40,20,.3);color:var(--text)}
-.win svg{width:110px;height:110px;animation:pop .45s ease-out}
+.win .mini{width:150px;height:150px;display:block;margin:2px auto 10px;border-radius:12px;animation:pop .45s ease-out;overflow:visible}
 .win h2{margin:4px 0 2px;font-size:38px;line-height:1.05;font-weight:600;color:var(--ink)}
 .win p{margin:0 0 14px;font-size:20px}
 .win .btn{margin:4px}
@@ -152,7 +153,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="wint">
   <div class="box">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#happy"/></svg>
+    <svg id="wboard" class="mini" aria-hidden="true"></svg>
     <h2 id="wint">Purrfect</h2>
     <p>Solved in <strong id="wtime">0:00</strong></p>
     <p id="wbest" style="font-size:17px;margin-top:-8px"></p>
@@ -208,6 +209,19 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <div class="pals" id="pals"></div>
     <h3>Board</h3>
     <button class="tog" id="dimTog" aria-pressed="false"><span>Darken used squares</span><i aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<div class="sheet" id="howto" role="dialog" aria-modal="true" aria-labelledby="howt">
+  <div class="box">
+    <div style="display:flex;align-items:center;gap:10px"><h2 id="howt">How to play</h2><button class="ico" id="hclose2" aria-label="Close"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <h3>The rules</h3>
+    <p style="margin:0 0 6px;font-size:17px">Place one cat in every yard, every row and every column.</p>
+    <p style="margin:0;font-size:17px">Cats are territorial: no two cats can touch, not even at the corners.</p>
+    <h3>Controls</h3>
+    <p style="margin:0 0 6px;font-size:17px"><b>Tap</b> a square to cycle: dot, cat, empty. Dots are your notes for "no cat here."</p>
+    <p style="margin:0 0 6px;font-size:17px"><b>Slide</b> from an empty square to dot every square you pass. Slide from a dot or cat to clear them.</p>
+    <p style="margin:0;font-size:17px"><b>Stuck?</b> The light bulb explains the next logical step.</p>
   </div>
 </div>
 

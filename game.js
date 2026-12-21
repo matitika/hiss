@@ -37,7 +37,7 @@ async function boot(saved) {
     const res = await fetch("levels.json");
     DATA = await res.json();
   } catch (e) {
-    $("note").textContent = "Couldn't load the levels.";
+    // = "Couldn't load the levels.";
     return;
   }
   setupDrag();
@@ -71,7 +71,8 @@ function loadLevel(t, i, saved) {
   lastBad = new Set();
   store.set("last", { tier: t, idx: i });
   $("win").classList.remove("on");
-  build(); render(false); tick(); sndIcon();
+  build(); render(false); tick(); sndIcon(); fitScreen();
+  try { document.fonts.ready.then(() => fitScreen()); } catch (e) {}
 }
 
 /* ---------- board ---------- */
@@ -196,6 +197,18 @@ function drawLines(N, reg) {
   // same on-screen thickness on every grid size
   svg.innerHTML = `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="${(0.0052 * N).toFixed(4)}" stroke-linejoin="round" stroke-linecap="round"/>`;
 }
+
+function fitScreen() {
+  const wrap = document.querySelector(".wrap");
+  wrap.style.maxWidth = "";
+  const extra = document.documentElement.scrollHeight - innerHeight;
+  if (extra > 0) {
+    const bw = $("board").parentElement.offsetWidth, frac = bw / (wrap.clientWidth - 36);
+    const target = Math.max(220, bw - extra - 2);
+    wrap.style.maxWidth = Math.round(target / frac + 36) + "px";
+  }
+}
+addEventListener("resize", () => { if (lv) fitScreen(); });
 
 function build() {
   const { N, reg } = lv;
@@ -361,6 +374,18 @@ function tick() {
   $("time").textContent = fmt(state.elapsed);
 }
 
+function drawMini() {
+  const { N, reg, cols } = lv, svg = $("wboard"), pad = 0.18;
+  svg.setAttribute("viewBox", `${-pad} ${-pad} ${N + 2 * pad} ${N + 2 * pad}`);
+  let s = `<rect x="${-pad}" y="${-pad}" width="${N + 2 * pad}" height="${N + 2 * pad}" rx="${0.55 + pad}" style="fill:var(--line)"/>`;
+  s += `<clipPath id="mclip"><rect x="0" y="0" width="${N}" height="${N}" rx="0.45"/></clipPath><g clip-path="url(#mclip)">`;
+  for (let i = 0; i < N * N; i++) s += `<rect x="${i % N}" y="${Math.floor(i / N)}" width="1.02" height="1.02" fill="${cols[reg[i]]}"/>`;
+  const R = Math.max(...reg) + 1; let d = "";
+  for (let g = 0; g < R; g++) d += outlinePath(N, i => reg[i] === g, 0.12, true);
+  s += `<path d="${d}" fill="none" style="stroke:var(--line)" stroke-width="${(0.09 * N / 10 * 1.4).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  state.cells.forEach((v, i) => { if (v === CAT) { const t = catTint(cols[reg[i]]); s += `<use href="#calm" x="${i % N + 0.06}" y="${Math.floor(i / N) + 0.06}" width="0.88" height="0.88" style="--k:${t.k};--k2:${t.k2}"/>`; } });
+  svg.innerHTML = s;
+}
 function win() {
   state.won = true; tick();
   clashLoop(false);
@@ -368,6 +393,7 @@ function win() {
   const isBest = !prev || state.elapsed < prev;
   if (isBest) { progress[k] = state.elapsed; store.set("progress", progress); }
   $("wtime").textContent = fmt(state.elapsed);
+  try { drawMini(); } catch (e) {}
   $("wbest").textContent = (state.hints ? `${state.hints} hint${state.hints > 1 ? "s" : ""} used. ` : "") + (prev ? (isBest ? "New best time!" : `Best: ${fmt(prev)}`) : "");
   const T = DATA.tiers[state.tier];
   const last = state.idx === T.levels.length - 1;
@@ -518,7 +544,7 @@ $("hdo").addEventListener("click", doHint);
 $("hclose").addEventListener("click", clearHint);
 
 /* ---------- level picker ---------- */
-function openPick() { pickTier = state.tier; drawPick(); $("pick").classList.add("on"); $("close").focus(); }
+function openPick() { $("win").classList.remove("on"); pickTier = state.tier; drawPick(); $("pick").classList.add("on"); $("close").focus(); }
 function closePick() { $("pick").classList.remove("on"); }
 function drawPick() {
   $("tabs").innerHTML = DATA.tiers.map((T, t) => {
@@ -676,6 +702,10 @@ $("pals").innerHTML = Object.entries(PALETTES).map(([k, p]) =>
 $("pals").addEventListener("click", e => { const b = e.target.closest(".pal"); if (!b) return; settings.palette = b.dataset.p; saveSettings(); applySettings(true); });
 $("themeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; settings.theme = b.dataset.v; saveSettings(); applySettings(false); });
 $("dimTog").addEventListener("click", () => { settings.dim = !settings.dim; saveSettings(); applySettings(false); });
+$("help").addEventListener("click", () => { $("howto").classList.add("on"); $("hclose2").focus(); });
+$("hclose2").addEventListener("click", () => $("howto").classList.remove("on"));
+$("howto").addEventListener("click", e => { if (e.target === $("howto")) $("howto").classList.remove("on"); });
+addEventListener("keydown", e => { if (e.key === "Escape") $("howto").classList.remove("on"); });
 $("gear").addEventListener("click", () => { applySettings(false); $("settings").classList.add("on"); $("sclose").focus(); });
 $("sclose").addEventListener("click", () => $("settings").classList.remove("on"));
 $("settings").addEventListener("click", e => { if (e.target === $("settings")) $("settings").classList.remove("on"); });

@@ -1,5 +1,5 @@
 // Offline support: keep the game's own files, and the fonts once loaded.
-const VERSION = "hiss-beta-1";
+const VERSION = "hiss-beta-2";
 const CORE = ["./", "index.html", "game.js", "grader.js", "levels.json", "pop.wav", "clash.wav",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
